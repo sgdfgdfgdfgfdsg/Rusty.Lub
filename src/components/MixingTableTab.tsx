@@ -120,7 +120,7 @@ const TEA_RECIPES: TeaRecipe[] = [
     pureYield: 'Pure: +15°C temperature; minimum core temperature 0°C.',
     advancedYield: 'Advanced: +10°C temperature; minimum core temperature -8°C.',
     basicYield: 'Basic: +5°C temperature; minimum core temperature -15°C.',
-    duration: { basic: '20 мин', advanced: '45 мин', pure: '60 мин' }
+    duration: { basic: '20 мин', advanced: '45 мин', pure: '60 мин' },
     iconBg: 'from-orange-500/20 to-amber-500/20 text-orange-400'
   },
   {
