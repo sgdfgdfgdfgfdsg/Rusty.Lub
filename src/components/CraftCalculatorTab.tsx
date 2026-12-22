@@ -16,6 +16,7 @@ const recipes: Record<string, { yields: number; ingredients: ResourceMap }> = {
   beancan: { yields: 1, ingredients: { gunpowder: 60, metal: 20 } },
   bandage: { yields: 1, ingredients: { cloth: 4 } },
   medical_syringe: { yields: 1, ingredients: { cloth: 15, metal: 10, lowgrade: 10 } },
+  medical_honey_bandage: { yields: 1, ingredients: { cloth: 4, honey: 2 } },
   f1_grenade: { yields: 1, ingredients: { gunpowder: 30, metal: 25 } },
   landmine: { yields: 1, ingredients: { gunpowder: 30, metal: 50 } },
   molotov: { yields: 1, ingredients: { lowgrade: 50, cloth: 10 } },
@@ -46,7 +47,8 @@ const extraCraftItems = [
   { id: 'molotov', name: 'Molotov Cocktail' },
   { id: 'hv_rocket', name: 'High Velocity Rocket' },
   { id: 'bandage', name: 'Bandage' },
-  { id: 'medical_syringe', name: 'Medical Syringe' }
+  { id: 'medical_syringe', name: 'Medical Syringe' },
+  { id: 'medical_honey_bandage', name: 'Medical Honey Bandage' }
 ];
 
 export default function CraftCalculatorTab({ lang, onBackToRaid }: Props) {
