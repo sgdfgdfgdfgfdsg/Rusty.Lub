@@ -1277,8 +1277,8 @@ export default function RecyclerTab({ lang }: RecyclerTabProps) {
                     <Info size={11} className="text-[#cd412b] shrink-0 mt-0.5" />
                     <span>
                       {lang === 'ru'
-                        ? '💡 Все расчеты на 100% соответствуют формулам Rust. Инструменты и оружие утилизируются в объёме 50% от их крафт-стоимости.'
-                        : '💡 Calculations follow exact Rust game engine yield rules. Weapons/tools yield 50% of their base materials cost.'}
+                        ? '💡 Расчёт показывает ориентировочный выход по коэффициенту типа утилизатора. Дополнительные случайные бонусы отдельных предметов не учитываются.'
+                        : '💡 Output is estimated from the selected recycler multiplier. Random bonus yields for individual items are not included.'}
                     </span>
                   </div>
                 </div>
