@@ -196,16 +196,6 @@ export const cacheImageAsBase64 = (id: string, url: string) => {
 // Returns an array of candidate URLs to try sequentially in case of image load failure
 export const getRustLabsIconUrls = (id: string): string[] => {
   const targetId = ID_ALIASES[id] || id;
-  const urls: string[] = [];
-
-  // RustHelp's item database provides the same in-game item artwork used by its item catalogue.
-  urls.push(`https://cdn.rusthelp.com/images/public/${targetId}.png`);
-
-  // Official Facepunch inventory PNGs remain as a fallback.
-  urls.push(`https://files.facepunch.com/rust/item/${iconShortname}_512.png`);
-
-
-  // Rust item shortname aliases used by the crafting calculator.
   const itemShortnameAliases: Record<string, string> = {
     medical_syringe: 'syringe.medical',
     techTrash: 'techparts',
@@ -214,6 +204,13 @@ export const getRustLabsIconUrls = (id: string): string[] => {
     lowgrade: 'lowgradefuel'
   };
   const iconShortname = itemShortnameAliases[id] || targetId;
+  const urls: string[] = [];
+
+  // RustHelp item artwork uses the game's item shortname.
+  urls.push(`https://cdn.rusthelp.com/images/256/${iconShortname}.webp`);
+
+  // Official Facepunch inventory PNGs remain as a fallback.
+  urls.push(`https://files.facepunch.com/rust/item/${iconShortname}_512.png`);
 
   // Check if saved in localStorage
   const cache = getIconCache();
@@ -222,16 +219,16 @@ export const getRustLabsIconUrls = (id: string): string[] => {
     urls.push(cachedUrl);
   }
 
-  // 1. Direct verified mapping from comprehensive dictionary
+  // Direct mapping from the existing icon dictionary.
   const mappedFandom = (fandomIcons as Record<string, string>)[id] || (fandomIcons as Record<string, string>)[targetId];
   if (mappedFandom) {
     urls.push(mappedFandom);
   }
 
-  // 2. Official RustLabs high-resolution 180x180 item icon mirror
+  // RustLabs mirror.
   urls.push(`https://wiki.rustclash.com/img/items180/${iconShortname}.png`);
 
-  // 3. Check local images bundled in Vite
+  // Check local images bundled in Vite.
   const localWebp = `../assets/images/${iconShortname}.webp`;
   if (localImages[localWebp]) {
     urls.push(localImages[localWebp].default);
@@ -241,11 +238,10 @@ export const getRustLabsIconUrls = (id: string): string[] => {
     urls.push(localImages[localPng].default);
   }
 
-  // 4. Secondary CDN fallbacks
+  // Secondary CDN fallbacks.
   urls.push(`https://cdn.rustlabs.com/img/items180/${iconShortname}.png`);
   urls.push(`https://www.rust-items.com/images/${iconShortname}.png`);
 
-  // Remove duplicates while preserving order
   return Array.from(new Set(urls));
 };
 
