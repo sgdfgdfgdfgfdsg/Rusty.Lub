@@ -202,8 +202,18 @@ export const getRustLabsIconUrls = (id: string): string[] => {
   urls.push(`https://cdn.rusthelp.com/images/public/${targetId}.png`);
 
   // Official Facepunch inventory PNGs remain as a fallback.
-  urls.push(`https://files.facepunch.com/rust/item/${targetId}_512.png`);
+  urls.push(`https://files.facepunch.com/rust/item/${iconShortname}_512.png`);
 
+
+  // Rust item shortname aliases used by the crafting calculator.
+  const itemShortnameAliases: Record<string, string> = {
+    medical_syringe: 'syringe.medical',
+    techTrash: 'techparts',
+    pipes: 'metalpipe',
+    stash: 'stash.small',
+    lowgrade: 'lowgradefuel'
+  };
+  const iconShortname = itemShortnameAliases[id] || targetId;
 
   // Check if saved in localStorage
   const cache = getIconCache();
@@ -219,21 +229,21 @@ export const getRustLabsIconUrls = (id: string): string[] => {
   }
 
   // 2. Official RustLabs high-resolution 180x180 item icon mirror
-  urls.push(`https://wiki.rustclash.com/img/items180/${targetId}.png`);
+  urls.push(`https://wiki.rustclash.com/img/items180/${iconShortname}.png`);
 
   // 3. Check local images bundled in Vite
-  const localWebp = `../assets/images/${targetId}.webp`;
+  const localWebp = `../assets/images/${iconShortname}.webp`;
   if (localImages[localWebp]) {
     urls.push(localImages[localWebp].default);
   }
-  const localPng = `../assets/images/${targetId}.png`;
+  const localPng = `../assets/images/${iconShortname}.png`;
   if (localImages[localPng]) {
     urls.push(localImages[localPng].default);
   }
 
   // 4. Secondary CDN fallbacks
-  urls.push(`https://cdn.rustlabs.com/img/items180/${targetId}.png`);
-  urls.push(`https://www.rust-items.com/images/${targetId}.png`);
+  urls.push(`https://cdn.rustlabs.com/img/items180/${iconShortname}.png`);
+  urls.push(`https://www.rust-items.com/images/${iconShortname}.png`);
 
   // Remove duplicates while preserving order
   return Array.from(new Set(urls));
