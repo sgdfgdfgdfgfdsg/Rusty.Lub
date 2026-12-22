@@ -262,7 +262,7 @@ export const getRustLabsIconUrls = (id: string): string[] => {
   const urls: string[] = [];
 
   // RustHelp item artwork uses the game's item shortname.
-  const rustHelpImageSlug = RUSTHELP_IMAGE_SLUGS[iconShortname] || iconShortname.replace(/\\./g, '-');
+  const rustHelpImageSlug = RUSTHELP_IMAGE_SLUGS[iconShortname] || iconShortname.replace(/\./g, '-');
   urls.push(`https://cdn.rusthelp.com/images/256/${rustHelpImageSlug}.webp`);
 
   // Official Facepunch inventory PNGs remain as a fallback.
