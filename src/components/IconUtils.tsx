@@ -16,14 +16,14 @@ const ID_ALIASES: Record<string, string> = {
   beancan: 'grenade.beancan',
   propane: 'catapult.ammo.explosive',
   mlrs: 'ammo.rocket.mlrs',
-  wood_wall: 'wood',
-  wood_floor: 'wood',
-  stone_wall: 'stones',
-  stone_floor: 'stones',
-  sheet_wall: 'metal.fragments',
-  sheet_floor: 'metal.fragments',
-  armored_wall: 'metal.refined',
-  armored_floor: 'metal.refined',
+  wood_wall: 'wall.wood',
+  wood_floor: 'floor.wood',
+  stone_wall: 'wall.stone',
+  stone_floor: 'floor.stone',
+  sheet_wall: 'wall.metal',
+  sheet_floor: 'floor.metal',
+  armored_wall: 'wall.hard',
+  armored_floor: 'floor.hard',
   high_wood_wall: 'wall.external.high',
   high_stone_wall: 'wall.external.high.stone',
   wood_gate: 'gates.external.high.wood',
@@ -90,7 +90,7 @@ const ID_ALIASES: Record<string, string> = {
   ammo_rifle_explosive: 'ammo.rifle.explosive',
   grenade_beancan: 'grenade.beancan',
   wall_external_high_stone: 'wall.external.high.stone',
-  wall_external_high_wood: 'high_wood_wall',
+  wall_external_high_wood: 'wall.external.high',
   door_hinged_wood: 'door.hinged.wood',
   door_hinged_metal: 'door.hinged.metal',
   wall_frame_garagedoor: 'wall.frame.garagedoor',
@@ -165,6 +165,26 @@ const ID_ALIASES: Record<string, string> = {
   hazmat_suit: 'hazmatsuit',
   coffee_helmet: 'coffeecan.helmet',
   large_battery: 'battery.large',
+};
+
+const RUSTHELP_IMAGE_SLUGS: Record<string, string> = {
+  'wall.wood': 'wood-wall',
+  'wall.stone': 'stone-wall',
+  'wall.metal': 'metal-wall',
+  'wall.hard': 'armored-wall',
+  'floor.wood': 'wood-floor',
+  'floor.stone': 'stone-floor',
+  'floor.metal': 'metal-floor',
+  'floor.hard': 'armored-floor',
+  'wall.external.high': 'wall-external-high',
+  'wall.external.high.stone': 'wall-external-high-stone',
+  'floor.ladder.hatch': 'ladder-hatch',
+  'floor.ladder.hatch.toptier': 'armored-ladder-hatch',
+  'ammo.rocket.hv': 'ammo-rocket-hv',
+  'ammo.rocket.basic': 'ammo-rocket-basic',
+  'explosive.timed': 'explosive-timed',
+  'medical.honey.bandage': 'medical-honey-bandage',
+  'syringe.medical': 'syringe-medical'
 };
 
 const CACHE_KEY = 'rust_icon_cache_v1';
@@ -242,7 +262,8 @@ export const getRustLabsIconUrls = (id: string): string[] => {
   const urls: string[] = [];
 
   // RustHelp item artwork uses the game's item shortname.
-  urls.push(`https://cdn.rusthelp.com/images/256/${iconShortname}.webp`);
+  const rustHelpImageSlug = RUSTHELP_IMAGE_SLUGS[iconShortname] || iconShortname.replace(/\\./g, '-');
+  urls.push(`https://cdn.rusthelp.com/images/256/${rustHelpImageSlug}.webp`);
 
   // Official Facepunch inventory PNGs remain as a fallback.
   urls.push(`https://files.facepunch.com/rust/item/${iconShortname}_512.png`);
