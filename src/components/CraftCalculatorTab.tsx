@@ -141,7 +141,7 @@ export default function CraftCalculatorTab({ lang, onBackToRaid }: Props) {
         {selectedCount === 0 ? <p className="text-xs text-gray-500 py-4 text-center">{isRu ? 'Добавь предметы выше, чтобы рассчитать ингредиенты.' : 'Add items above to calculate ingredients.'}</p> :
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
             {Object.entries(totals).filter(([,v]) => v > 0).map(([key, value]) => <div key={key} className="bg-[#11171e] border border-[#29313b] p-3">
-              <div className="mb-1 flex items-center gap-2"><ItemImageOrFallback id={({ sulfur: 'sulfur', charcoal: 'charcoal', metal: 'metal.fragments', gunpowder: 'gunpowder', cloth: 'cloth', lowgrade: 'lowgradefuel', techTrash: 'techparts', pipes: 'metalpipe', rope: 'rope', stash: 'stash.small', honey: 'jar.honey' } as Record<string, string>)[key] || key} lang={lang} size={24}/><span className="text-[10px] text-gray-500">{labels[key]?.[lang] || key}</span></div>
+              <div className="mb-1 flex items-center gap-2"><ItemImageOrFallback id={({ sulfur: 'sulfur', charcoal: 'charcoal', metal: 'metal.fragments', gunpowder: 'gunpowder', cloth: 'cloth', lowgrade: 'lowgradefuel', techTrash: 'techparts', pipes: 'metalpipe', rope: 'rope', stash: 'stash.small', honey: 'honey' } as Record<string, string>)[key] || key} lang={lang} size={24}/><span className="text-[10px] text-gray-500">{labels[key]?.[lang] || key}</span></div>
               <div className="text-lg font-black text-white tabular-nums">{Math.ceil(value).toLocaleString(lang === 'ru' ? 'ru-RU' : 'en-US')}</div>
             </div>)}
           </div>}
