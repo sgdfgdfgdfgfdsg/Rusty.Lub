@@ -333,6 +333,13 @@ export const bindsDatabase: BindItem[] = [
   },
   {
     category: 'МЕДИЦИНА',
+    cmd: 'bind [leftshift+b] "craft.add -2072273936 4"',
+    key: 'SHIFT + B',
+    desc: 'Поставить в очередь четыре бинта',
+    explanation: 'Добавляет четыре бинта в очередь крафта. Для изготовления потребуется 16 ткани; бинт крафтится без верстака.'
+  },
+  {
+    category: 'МЕДИЦИНА',
     cmd: 'bind mousewheelup "craft.add -2072273936 2"',
     key: 'КОЛЁСИКО ВВЕРХ',
     desc: 'Поставить в очередь два бинта',
