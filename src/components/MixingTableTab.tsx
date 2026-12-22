@@ -33,9 +33,9 @@ const TEA_RECIPES: TeaRecipe[] = [
     berries: [{ type: 'yellow', count: 2 }, { type: 'white', count: 2 }],
     slotOrder: ['yellow', 'white', 'yellow', 'white'],
     scrapCost: 0,
-    pureYield: 'Pure: эффект ослаблен обновлением 5 ноября 2026; точное новое значение не опубликовано.',
-    advancedYield: 'Advanced: эффект ослаблен обновлением 5 ноября 2026; точное новое значение не опубликовано.',
-    basicYield: 'Basic: +100% скрапа из бочек.',
+    pureYield: 'Pure: +300% scrap from barrels.',
+    advancedYield: 'Advanced: +200% scrap from barrels.',
+    basicYield: 'Basic: +100% scrap from barrels.',
     duration: { basic: '30 мин', advanced: '45 мин', pure: '60 мин' },
     iconBg: 'from-amber-500/20 to-yellow-500/20 text-amber-400'
   },
@@ -47,9 +47,9 @@ const TEA_RECIPES: TeaRecipe[] = [
     berries: [{ type: 'yellow', count: 2 }, { type: 'blue', count: 2 }],
     slotOrder: ['yellow', 'blue', 'yellow', 'blue'],
     scrapCost: 0,
-    pureYield: 'Pure: эффект ослаблен обновлением 5 ноября 2026; точное новое значение не опубликовано.',
-    advancedYield: 'Advanced: эффект ослаблен обновлением 5 ноября 2026; точное новое значение не опубликовано.',
-    basicYield: 'Basic: +20% добычи руды.',
+    pureYield: 'Pure: +40% ore yield.',
+    advancedYield: 'Advanced: +30% ore yield.',
+    basicYield: 'Basic: +20% ore yield.'
     duration: { basic: '30 мин', advanced: '30 мин', pure: '30 мин' },
     iconBg: 'from-red-500/20 to-orange-500/20 text-red-400'
   },
@@ -61,9 +61,9 @@ const TEA_RECIPES: TeaRecipe[] = [
     berries: [{ type: 'red', count: 2 }, { type: 'blue', count: 2 }],
     slotOrder: ['red', 'blue', 'red', 'blue'],
     scrapCost: 0,
-    pureYield: 'Pure: эффект ослаблен обновлением 5 ноября 2026; точное новое значение не опубликовано.',
-    advancedYield: 'Advanced: эффект ослаблен обновлением 5 ноября 2026; точное новое значение не опубликовано.',
-    basicYield: 'Basic: +50% древесины.',
+    pureYield: 'Pure: +200% wood yield.',
+    advancedYield: 'Advanced: +100% wood yield.',
+    basicYield: 'Basic: +50% wood yield.'
     duration: { basic: '30 мин', advanced: '30 мин', pure: '30 мин' },
     iconBg: 'from-emerald-500/20 to-green-500/20 text-emerald-400'
   },
@@ -75,9 +75,9 @@ const TEA_RECIPES: TeaRecipe[] = [
     berries: [{ type: 'red', count: 3 }, { type: 'yellow', count: 1 }],
     slotOrder: ['red', 'red', 'red', 'yellow'],
     scrapCost: 0,
-    pureYield: 'Pure: эффект ослаблен обновлением 5 ноября 2026; точное новое значение не опубликовано.',
-    advancedYield: 'Advanced: эффект ослаблен обновлением 5 ноября 2026; точное новое значение не опубликовано.',
-    basicYield: 'Basic: +5% максимального HP.',
+    pureYield: 'Pure: +15% maximum HP.',
+    advancedYield: 'Advanced: +12.5% maximum HP.',
+    basicYield: 'Basic: +5% maximum HP.'
     duration: { basic: '20 мин', advanced: '20 мин', pure: '20 мин' },
     iconBg: 'from-blue-500/20 to-cyan-500/20 text-blue-400'
   },
@@ -89,9 +89,9 @@ const TEA_RECIPES: TeaRecipe[] = [
     berries: [{ type: 'red', count: 4 }],
     slotOrder: ['red', 'red', 'red', 'red'],
     scrapCost: 0,
-    pureYield: 'Pure: 10 HP сразу + 75 HP за 30 секунд.',
-    advancedYield: 'Advanced: 5 HP сразу + 50 HP за 30 секунд.',
-    basicYield: 'Basic: 30 HP за 30 секунд.',
+    pureYield: 'Pure: +10 HP instantly and +75 HP over time.',
+    advancedYield: 'Advanced: +5 HP instantly and +50 HP over time.',
+    basicYield: 'Basic: +30 HP over time.',
     duration: { basic: '30 сек', advanced: '30 сек', pure: '30 сек' },
     iconBg: 'from-purple-500/20 to-pink-500/20 text-purple-400'
   },
@@ -103,9 +103,9 @@ const TEA_RECIPES: TeaRecipe[] = [
     berries: [{ type: 'red', count: 2 }, { type: 'green', count: 2 }],
     slotOrder: ['red', 'red', 'green', 'green'],
     scrapCost: 0,
-    pureYield: 'Pure: эффект ослаблен обновлением 5 ноября 2026; точное новое значение не опубликовано.',
-    advancedYield: 'Advanced: эффект ослаблен обновлением 5 ноября 2026; точное новое значение не опубликовано.',
-    basicYield: 'Basic: +15% сопротивления радиации.',
+    pureYield: 'Pure: +45% radiation resistance.',
+    advancedYield: 'Advanced: +25% radiation resistance.',
+    basicYield: 'Basic: +15% radiation resistance.'
     duration: { basic: '30 мин', advanced: '30 мин', pure: '30 мин' },
     iconBg: 'from-zinc-500/20 to-slate-500/20 text-zinc-300'
   },
@@ -117,10 +117,10 @@ const TEA_RECIPES: TeaRecipe[] = [
     berries: [{ type: 'white', count: 2 }, { type: 'yellow', count: 2 }],
     slotOrder: ['white', 'white', 'yellow', 'yellow'],
     scrapCost: 0,
-    pureYield: 'Pure: эффект ослаблен обновлением 5 ноября 2026; точное новое значение не опубликовано.',
-    advancedYield: 'Advanced: эффект ослаблен обновлением 5 ноября 2026; точное новое значение не опубликовано.',
-    basicYield: 'Basic: согревание 5.',
-    duration: { basic: '20 мин', advanced: '45 мин', pure: '60 мин' },
+    pureYield: 'Pure: +15°C temperature; minimum core temperature 0°C.',
+    advancedYield: 'Advanced: +10°C temperature; minimum core temperature -8°C.',
+    basicYield: 'Basic: +5°C temperature; minimum core temperature -15°C.',
+    duration: { basic: '20 мин', advanced: '45 мин', pure: '60 мин' }
     iconBg: 'from-orange-500/20 to-amber-500/20 text-orange-400'
   },
   {
@@ -131,10 +131,10 @@ const TEA_RECIPES: TeaRecipe[] = [
     berries: [{ type: 'white', count: 2 }, { type: 'blue', count: 2 }],
     slotOrder: ['white', 'white', 'blue', 'blue'],
     scrapCost: 0,
-    pureYield: 'Pure: эффект ослаблен обновлением 5 ноября 2026; точное новое значение не опубликовано.',
-    advancedYield: 'Advanced: эффект ослаблен обновлением 5 ноября 2026; точное новое значение не опубликовано.',
-    basicYield: 'Basic: охлаждение 10.',
-    duration: { basic: '20 мин', advanced: '45 мин', pure: '60 мин' },
+    pureYield: 'Pure: +20°C cooling; maximum core temperature +40°C.',
+    advancedYield: 'Advanced: +15°C cooling; maximum core temperature +40°C.',
+    basicYield: 'Basic: +10°C cooling; maximum core temperature +40°C.',
+    duration: { basic: '20 мин', advanced: '45 мин', pure: '60 мин' }
     iconBg: 'from-cyan-500/20 to-blue-500/20 text-cyan-400'
   },
   {
@@ -145,9 +145,9 @@ const TEA_RECIPES: TeaRecipe[] = [
     berries: [{ type: 'yellow', count: 1 }, { type: 'green', count: 3 }],
     slotOrder: ['yellow', 'green', 'green', 'green'],
     scrapCost: 0,
-    pureYield: 'Pure: эффект ослаблен обновлением 5 ноября 2026; точное новое значение не опубликовано.',
-    advancedYield: 'Advanced: эффект ослаблен обновлением 5 ноября 2026; точное новое значение не опубликовано.',
-    basicYield: 'Basic: +35% добычи с трупов.',
+    pureYield: 'Pure: +65% harvesting yield.',
+    advancedYield: 'Advanced: +50% harvesting yield.',
+    basicYield: 'Basic: +35% harvesting yield.'
     duration: { basic: '20 мин', advanced: '20 мин', pure: '20 мин' },
     iconBg: 'from-lime-500/20 to-green-500/20 text-lime-400'
   },
