@@ -469,7 +469,7 @@ export const raidWeapons: RaidWeapon[] = [
   },
   {
     id: 'propane',
-    name: 'Пропановая бомба',
+    name: 'Пропановая бомба (катапульта)',
     sulfurPer: 900,
     charcoalPer: 1350,
     gpPer: 450,
