@@ -167,7 +167,7 @@ export const materialsData: MaterialInfo[] = [
     nameRU: 'Высок. Внешн. Камень',
     nameEN: 'High Ext. Stone Wall',
     decayTime: 8,
-    maxHp: 1000,
+    maxHp: 500,
     resourceNameRU: 'Камень (Содержание в ТС)',
     resourceNameEN: 'Stone (TC Upkeep Required)',
     icon: <StoneIcon size={24} />,
