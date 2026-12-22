@@ -35,16 +35,16 @@ export interface EcoTool {
 }
 
 const STRUCTURES: BuildingStructure[] = [
-  { id: 'wood_wall', name: { ru: 'Деревянная Стена / Потолок', en: 'Wooden Wall / Ceiling' }, category: 'wall', maxHp: 250, iconId: 'wall.wood' },
-  { id: 'stone_wall', name: { ru: 'Каменная Стена / Потолок', en: 'Stone Wall / Ceiling' }, category: 'wall', maxHp: 500, iconId: 'wall.stone' },
-  { id: 'metal_wall', name: { ru: 'Металлическая Стена (Sheet Metal)', en: 'Sheet Metal Wall' }, category: 'wall', maxHp: 1000, iconId: 'wall.metal' },
-  { id: 'armored_wall', name: { ru: 'Бронированная Стена (Armored/HQM)', en: 'Armored Wall' }, category: 'wall', maxHp: 2000, iconId: 'wall.hard' },
+  { id: 'wood_wall', name: { ru: 'Деревянная Стена / Потолок', en: 'Wooden Wall / Ceiling' }, category: 'wall', maxHp: 500, iconId: 'wood' },
+  { id: 'stone_wall', name: { ru: 'Каменная Стена / Потолок', en: 'Stone Wall / Ceiling' }, category: 'wall', maxHp: 500, iconId: 'stone' },
+  { id: 'metal_wall', name: { ru: 'Металлическая Стена (Sheet Metal)', en: 'Sheet Metal Wall' }, category: 'wall', maxHp: 1000, iconId: 'metal.fragments' },
+  { id: 'armored_wall', name: { ru: 'Бронированная Стена (Armored/HQM)', en: 'Armored Wall' }, category: 'wall', maxHp: 2000, iconId: 'metal.refined' },
   { id: 'wood_door', name: { ru: 'Деревянная Дверь', en: 'Wooden Door' }, category: 'door', maxHp: 200, iconId: 'door.hinged.wood' },
   { id: 'metal_door', name: { ru: 'Металлическая Дверь', en: 'Sheet Metal Door' }, category: 'door', maxHp: 250, iconId: 'door.hinged.metal' },
   { id: 'garage_door', name: { ru: 'Гаражная Дверь (Garage Door)', en: 'Garage Door' }, category: 'door', maxHp: 600, iconId: 'wall.frame.garagedoor' },
-  { id: 'armored_door', name: { ru: 'Бронированная Дверь', en: 'Armored Door' }, category: 'door', maxHp: 1000, iconId: 'door.hinged.toptier' },
-  { id: 'high_wood_wall', name: { ru: 'Высокая Внешняя Деревянная Стена', en: 'High External Wooden Wall' }, category: 'external', maxHp: 500, iconId: 'wall.external.high' },
-  { id: 'high_stone_wall', name: { ru: 'Высокая Внешняя Каменная Стена', en: 'High External Stone Wall' }, category: 'external', maxHp: 500, iconId: 'wall.external.high.stone' },
+  { id: 'armored_door', name: { ru: 'Бронированная Дверь', en: 'Armored Door' }, category: 'door', maxHp: 800, iconId: 'door.hinged.toptier' },
+  { id: 'high_wood_wall', name: { ru: 'Высокая Внешняя Деревянная Стена', en: 'High External Wooden Wall' }, category: 'external', maxHp: 500, iconId: 'wall.external.high.wood' },
+  { id: 'high_stone_wall', name: { ru: 'Высокая Внешняя Каменная Стена', en: 'High External Stone Wall' }, category: 'external', maxHp: 1000, iconId: 'wall.external.high.stone' },
   { id: 'ladder_hatch', name: { ru: 'Люк с Лестницей (Ladder Hatch)', en: 'Ladder Hatch' }, category: 'hatch', maxHp: 250, iconId: 'floor.ladder.hatch' },
 ];
 
@@ -77,7 +77,7 @@ const TOOLS: EcoTool[] = [
   },
   {
     id: 'pickaxe',
-    name: { ru: 'Каменная / Железная кирка (Pickaxe)', en: 'Pickaxe' },
+    name: { ru: 'Каменное / Железное Кило (Pickaxe)', en: 'Pickaxe' },
     iconId: 'pickaxe',
     category: 'melee',
     craftCost: { ru: '125 Дерева + 250 Металла', en: '125 Wood + 250 Metal Frags' },

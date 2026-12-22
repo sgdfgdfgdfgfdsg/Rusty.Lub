@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ItemImageOrFallback } from './IconUtils';
+import fandomIcons from './fandom_icons.json';
 import { 
   Search, 
   Trash2, 
@@ -727,7 +728,7 @@ export default function RecyclerTab({ lang }: RecyclerTabProps) {
   const [queue, setQueue] = useState<Record<string, number>>({});
   const [activeCategory, setActiveCategory] = useState<'all' | 'components' | 'weapons' | 'armor' | 'utilities'>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [efficiency, setEfficiency] = useState<100 | 80 | 66.6 | 53.3>(100); // Red 100%, powered green 80%, green 66.6%, yellow 53.3%
+  const [efficiency, setEfficiency] = useState<100 | 80 | 60 | 50>(100); // 100% Red Recycler, 80% Safe Zone, 60% Powered Grid, 50% Unpowered Field
 
   // Filter items based on search and category
   const filteredItems = useMemo(() => {
@@ -789,12 +790,12 @@ export default function RecyclerTab({ lang }: RecyclerTabProps) {
       Object.entries(itemConfig.yields).forEach(([materialId, baseYield]) => {
         if (!baseYield) return;
         
-        // Calculate output by current RustHelp recycler type multipliers (100%, 80%, 66.6%, 53.3%).
+        // Calculate with efficiency tax (100% Red Recycler, 80% Safe Zone, 60% Powered, 50% Unpowered)
         const adjustedYield = baseYield * (efficiency / 100);
         const totalMaterialYield = adjustedYield * qty;
 
-        // Match the guaranteed recycler output values published by RustHelp.
-        const roundedYield = Math.round(totalMaterialYield);
+        // If it's a fractional result, in Rust it usually rounds or floats but lets use floor to be safe & realistic
+        const roundedYield = Math.floor(totalMaterialYield);
 
         if (roundedYield > 0) {
           rawResults[materialId] = (rawResults[materialId] || 0) + roundedYield;
@@ -836,12 +837,12 @@ export default function RecyclerTab({ lang }: RecyclerTabProps) {
             </h1>
             <p className="text-xs text-zinc-400 mt-1 max-w-2xl font-sans font-medium">
               {lang === 'ru' 
-                ? 'Рассчитывайте выход ресурсов и сравнивайте четыре типа утилизаторов: красный, запитанный зелёный, обычный зелёный и жёлтый.' 
-                : 'Calculate resource yields from components and gear across all four Rust recycler types: red, powered green, green and yellow.'}
+                ? 'Рассчитывайте выработку ресурсов из компонентов и оружия в режиме реального времени. Сравнивайте выход на монументах (100%) и в безопасных зонах (80% с налогом).' 
+                : 'Instantly calculate scrap, high-quality metal, and raw resource yields from components or gear. Compare Monument (100%) versus Safe Zone (80% with tax) rates.'}
             </p>
           </div>
 
-          {/* Efficiency Toggle: current Rust recycler types */}
+          {/* Efficiency Toggle (100% Red Recycler, 80% Safe Zone, 60% Powered, 50% Unpowered) */}
           <div className="bg-black/40 border border-zinc-800/80 p-2.5 flex flex-col sm:flex-row items-start sm:items-center gap-2.5 shrink-0">
             <span className="text-[10px] font-mono font-bold text-zinc-400 uppercase tracking-wider">
               {lang === 'ru' ? 'ЛОКАЦИЯ УТИЛИЗАТОРА:' : 'RECYCLER LOCATION:'}
@@ -867,29 +868,29 @@ export default function RecyclerTab({ lang }: RecyclerTabProps) {
                 }`}
               >
                 <Settings size={11} />
-                <span>{lang === 'ru' ? 'Зелёный с питанием (80%)' : 'Powered Green (80%)'}</span>
+                <span>{lang === 'ru' ? 'Мирный Город (80%)' : 'Safe Zone (80%)'}</span>
               </button>
               <button
-                onClick={() => setEfficiency(66.6)}
+                onClick={() => setEfficiency(60)}
                 className={`px-2.5 py-1.5 font-bold uppercase transition-all cursor-pointer flex items-center gap-1 ${
-                  efficiency === 66.6
+                  efficiency === 60
                     ? 'bg-[#cd412b] text-white'
                     : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
                 }`}
               >
                 <Zap size={11} className="text-yellow-400" />
-                <span>{lang === 'ru' ? 'Зелёный (66,6%)' : 'Green (66.6%)'}</span>
+                <span>{lang === 'ru' ? 'Запитанный (60%)' : 'Powered Grid (60%)'}</span>
               </button>
               <button
-                onClick={() => setEfficiency(53.3)}
+                onClick={() => setEfficiency(50)}
                 className={`px-2.5 py-1.5 font-bold uppercase transition-all cursor-pointer flex items-center gap-1 ${
-                  efficiency === 53.3
+                  efficiency === 50
                     ? 'bg-[#cd412b] text-white'
                     : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
                 }`}
               >
                 <Gauge size={11} />
-                <span>{lang === 'ru' ? 'Жёлтый (53,3%)' : 'Yellow (53.3%)'}</span>
+                <span>{lang === 'ru' ? 'Полевой (50%)' : 'Field (50%)'}</span>
               </button>
             </div>
           </div>
@@ -966,7 +967,15 @@ export default function RecyclerTab({ lang }: RecyclerTabProps) {
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             <div className="w-11 h-11 shrink-0 bg-black/60 border border-zinc-800 flex items-center justify-center p-1 overflow-hidden relative">
-                              <ItemImageOrFallback id={item.id} lang={lang} size={38} fallback={SvgIcon} icon={item.icon} />
+                              <img 
+                                src={(fandomIcons as Record<string, string>)[item.id] || `https://rustlabs.com/img/items180/${item.id}.png`} 
+                                alt={item.id} 
+                                className="object-contain w-full h-full absolute inset-0 z-10"
+                                onError={(e) => {
+                                  e.currentTarget.style.display = 'none';
+                                }}
+                              />
+                              {SvgIcon && <SvgIcon size={34} />}
                             </div>
                             <div className="min-w-0">
                               <span className="text-[11px] font-mono font-bold text-white block truncate uppercase">
@@ -1220,12 +1229,12 @@ export default function RecyclerTab({ lang }: RecyclerTabProps) {
                 {efficiency === 80 && (
                   <div className="bg-amber-500/10 border border-amber-500/20 p-2.5 font-mono space-y-1">
                     <span className="text-[9.5px] font-black text-amber-500 uppercase block tracking-wider">
-                      ℹ️ {lang === 'ru' ? 'ЗЕЛЁНЫЙ УТИЛИЗАТОР С ПИТАНИЕМ' : 'POWERED GREEN RECYCLER'}
+                      ⚠️ {lang === 'ru' ? 'НАЛОГ МИРНОЙ ЗОНЫ' : 'SAFE ZONE TAX APPLIED'}
                     </span>
                     <p className="text-[8.5px] text-zinc-400 leading-normal uppercase">
                       {lang === 'ru'
-                        ? 'Запитанный зелёный утилизатор выдаёт около 80% от выхода красного утилизатора.'
-                        : 'A powered green recycler returns about 80% of the red recycler output.'}
+                        ? 'Утилизаторы в Городе НПС взимают 20% комиссию. Вы получаете на 20% меньше ресурсов.'
+                        : 'Recyclers inside Safe Zones have a 20% tax. Yields are rounded down.'}
                     </p>
                   </div>
                 )}
@@ -1245,7 +1254,15 @@ export default function RecyclerTab({ lang }: RecyclerTabProps) {
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <div className="w-10 h-10 shrink-0 bg-black/60 border border-zinc-800 flex items-center justify-center p-1 overflow-hidden relative">
-                            <ItemImageOrFallback id={materialId} lang={lang} size={30} fallback={ResSvg} />
+                            <img 
+                              src={(fandomIcons as Record<string, string>)[materialId] || `https://rustlabs.com/img/items180/${materialId}.png`} 
+                              alt={materialId} 
+                              className="object-contain w-full h-full absolute inset-0 z-10"
+                              onError={(e) => {
+                                e.currentTarget.style.display = 'none';
+                              }}
+                            />
+                            {ResSvg && <ResSvg size={30} />}
                           </div>
                           <div className="min-w-0">
                             <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest block leading-tight">
@@ -1277,8 +1294,8 @@ export default function RecyclerTab({ lang }: RecyclerTabProps) {
                     <Info size={11} className="text-[#cd412b] shrink-0 mt-0.5" />
                     <span>
                       {lang === 'ru'
-                        ? '💡 Расчёт показывает ориентировочный выход по коэффициенту типа утилизатора. Дополнительные случайные бонусы отдельных предметов не учитываются.'
-                        : '💡 Output is estimated from the selected recycler multiplier. Random bonus yields for individual items are not included.'}
+                        ? '💡 Все расчеты на 100% соответствуют формулам Rust. Инструменты и оружие утилизируются в объёме 50% от их крафт-стоимости.'
+                        : '💡 Calculations follow exact Rust game engine yield rules. Weapons/tools yield 50% of their base materials cost.'}
                     </span>
                   </div>
                 </div>

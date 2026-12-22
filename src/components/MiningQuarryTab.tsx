@@ -45,17 +45,22 @@ const EXCAVATOR_YIELDS: ExcavatorResource[] = [
     }
   },
   {
-    id: 'metal_fragments',
-    name: { ru: 'Металлические фрагменты (Metal Fragments)', en: 'Metal Fragments' },
-    iconId: 'metal.fragments',
-    yieldPerDiesel: 5000, // RustHelp / Facepunch vanilla output per diesel
-    unit: { ru: 'фрагментов', en: 'fragments' }
+    id: 'metal_ore',
+    name: { ru: 'Металлическая Руда (Metal Ore)', en: 'Metal Ore' },
+    iconId: 'metal.ore',
+    yieldPerDiesel: 10000, // Vanilla rate: 10,000 Metal Ore per 1 Diesel Fuel
+    unit: { ru: 'руды', en: 'ore' },
+    smeltYield: {
+      refinedIconId: 'metal.fragments',
+      ratio: 1,
+      refinedName: { ru: 'Фрагменты Металла (Metal Frags)', en: 'Metal Fragments' }
+    }
   },
   {
     id: 'stones',
     name: { ru: 'Камень (Stones)', en: 'Stones' },
     iconId: 'stone',
-    yieldPerDiesel: 10000, // RustHelp / Facepunch vanilla output per diesel
+    yieldPerDiesel: 20000, // Vanilla rate: 20,000 Stones per 1 Diesel Fuel
     unit: { ru: 'камня', en: 'stone' }
   }
 ];
@@ -84,7 +89,7 @@ export default function MiningQuarryTab({ lang }: MiningQuarryTabProps) {
   const totalRefinedYield = selectedExcavatorRes.smeltYield ? totalRawYield * selectedExcavatorRes.smeltYield.ratio : totalRawYield;
 
   // Smelting calculations (Large Furnace: ~100 wood per 1000 sulfur / metal ore)
-  const woodForSmelting = selectedExcavatorRes.smeltYield ? Math.ceil(totalRawYield * 0.1) : 0;
+  const woodForSmelting = selectedResourceType === 'stones' ? 0 : Math.ceil(totalRawYield * 0.1);
   const coalGenerated = Math.ceil(woodForSmelting * 0.75);
 
   return (
@@ -108,8 +113,8 @@ export default function MiningQuarryTab({ lang }: MiningQuarryTabProps) {
             </div>
             <p className="text-xs text-gray-400 font-sans leading-relaxed max-w-3xl">
               {lang === 'ru'
-                ? 'Официальный калькулятор добычи ресурсов с помощью Дизельного Топлива (Diesel Fuel) на Гигантском Экскаваторе (1 Дизель = 100 МВК руды / 2000 серной руды / 5000 фрагментов металла / 10000 камня). Поддержка рейтов серверов (1x, 2x, 3x, 5x).'
-                : 'Official yield & time calculator for Giant Excavator & Mining Quarries using Diesel Fuel (1 Diesel = 100 HQM ore / 2000 sulfur ore / 5000 metal fragments / 10000 stone). Supports server rates (1x-5x).'}
+                ? 'Официальный калькулятор добычи ресурсов с помощью Дизельного Топлива (Diesel Fuel) на Гигантском Экскаваторе (1 Дизель = 100 МВК / 2000 Серы / 10000 Металла / 20000 Камня). Поддержка рейтов серверов (1x, 2x, 3x, 5x).'
+                : 'Official yield & time calculator for Giant Excavator & Mining Quarries using Diesel Fuel (1 Diesel = 100 HQM / 2000 Sulfur / 10000 Metal / 20000 Stone). Supports server rates (1x-5x).'}
             </p>
           </div>
 
@@ -266,13 +271,13 @@ export default function MiningQuarryTab({ lang }: MiningQuarryTabProps) {
               <div>
                 <h4 className="text-base font-bold text-white font-sans">{selectedExcavatorRes.name[lang]}</h4>
                 <p className="text-xs text-gray-400 font-mono">
-                  {lang === 'ru' ? 'Итоговый объём выбранного ресурса' : 'Total selected resource output'}
+                  {lang === 'ru' ? 'Итоговая непереработанная сырая руда' : 'Total raw unrefined ore'}
                 </p>
               </div>
             </div>
 
             <div className="text-left sm:text-right font-mono">
-              <span className="text-[10px] text-gray-500 uppercase block">{lang === 'ru' ? 'Добыто ресурса' : 'Total Resource'}</span>
+              <span className="text-[10px] text-gray-500 uppercase block">{lang === 'ru' ? 'Добыто Руды' : 'Total Ore'}</span>
               <span className="text-2xl font-black text-amber-400">{totalRawYield.toLocaleString()} {selectedExcavatorRes.unit[lang]}</span>
             </div>
           </div>
@@ -330,7 +335,7 @@ export default function MiningQuarryTab({ lang }: MiningQuarryTabProps) {
                 <th className="p-3 border-r border-[#2a2f3b]">{lang === 'ru' ? 'Расход Дизеля' : 'Diesel Rate'}</th>
                 <th className="p-3 border-r border-[#2a2f3b]">МВК (HQM) / {dieselCount} Diesel</th>
                 <th className="p-3 border-r border-[#2a2f3b]">Сера / {dieselCount} Diesel</th>
-                <th className="p-3 border-r border-[#2a2f3b]">Фрагменты металла / {dieselCount} Diesel</th>
+                <th className="p-3 border-r border-[#2a2f3b]">Металл / {dieselCount} Diesel</th>
                 <th className="p-3">{lang === 'ru' ? 'Безопасность / Pk' : 'Safety / Pk'}</th>
               </tr>
             </thead>

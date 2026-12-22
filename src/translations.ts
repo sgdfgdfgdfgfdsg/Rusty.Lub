@@ -199,7 +199,7 @@ export const weaponsTranslationMap: Record<string, string> = {
   satchel: 'Satchel Charge',
   explosive_ammo: 'Explosive 5.56 Ammo (1 pc)',
   beancan: 'Beancan Grenade',
-  propane: 'Catapult Propane Bomb',
+  propane: 'Propane Explosive Bomb',
   mlrs: 'MLRS Rocket'
 };
 
@@ -607,7 +607,7 @@ export const weaponTranslationMap: Record<string, Record<'ru' | 'en', string>> =
   satchel: { ru: 'Сачель (Сумка со взрывчаткой)', en: 'Satchel Charge' },
   explosive_ammo: { ru: 'Разрывной патрон 5.56 (1 шт.)', en: '5.56 Explosive Ammo (1 round)' },
   beancan: { ru: 'Бобовая граната', en: 'Beancan Grenade' },
-  propane: { ru: 'Пропановая бомба (катапульта)', en: 'Catapult Propane Bomb' },
+  propane: { ru: 'Пропановая бомба', en: 'Propane Explosive Bomb' },
   mlrs: { ru: 'Ракета MLRS', en: 'MLRS Rocket' },
   f1_grenade: { ru: 'Граната F1', en: 'F1 Grenade' },
   landmine: { ru: 'Самодельная мина', en: 'Homemade Landmine' },

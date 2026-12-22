@@ -125,7 +125,7 @@ export const materialsData: MaterialInfo[] = [
     id: 'stone',
     nameRU: 'Камень',
     nameEN: 'Stone',
-    decayTime: 5,
+    decayTime: 4,
     maxHp: 500,
     resourceNameRU: 'Камень',
     resourceNameEN: 'Stone',
@@ -155,23 +155,23 @@ export const materialsData: MaterialInfo[] = [
     id: 'high_wood',
     nameRU: 'Высок. Внешн. Дерево',
     nameEN: 'High Ext. Wood Wall',
-    decayTime: 8,
+    decayTime: 3,
     maxHp: 500,
     resourceNameRU: 'Дерево (Содержание в ТС)',
     resourceNameEN: 'Wood (TC Upkeep Required)',
     icon: <WoodIcon size={24} />,
-    upkeepInfo: 'Содержание: 400–1 332 дерева в сутки. Без шкафа: 8 ч снаружи, 80 ч внутри.'
+    upkeepInfo: '⚡ [06.08 Patch]: Требует 100 дерева / 24ч в шкафу (TC). Без содержания гниет за 3 часа.'
   },
   {
     id: 'high_stone',
     nameRU: 'Высок. Внешн. Камень',
     nameEN: 'High Ext. Stone Wall',
-    decayTime: 8,
-    maxHp: 500,
+    decayTime: 4,
+    maxHp: 1000,
     resourceNameRU: 'Камень (Содержание в ТС)',
     resourceNameEN: 'Stone (TC Upkeep Required)',
     icon: <StoneIcon size={24} />,
-    upkeepInfo: 'Содержание: 400–1 332 камня в сутки. Без шкафа: 8 ч снаружи, 80 ч внутри.'
+    upkeepInfo: '⚡ [06.08 Patch]: Требует 150 камня / 24ч в шкафу (TC). Без содержания гниет за 4 часа.'
   }
 ];
 

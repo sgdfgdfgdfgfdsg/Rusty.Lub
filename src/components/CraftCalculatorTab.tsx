@@ -10,17 +10,14 @@ type ResourceMap = Record<string, number>;
 
 const recipes: Record<string, { yields: number; ingredients: ResourceMap }> = {
   c4: { yields: 1, ingredients: { explosives: 20, cloth: 5, techTrash: 2 } },
-  rocket: { yields: 1, ingredients: { explosives: 10, gunpowder: 150, pipes: 2 } },
+  rocket: { yields: 1, ingredients: { explosives: 10, gunpowder: 150, metal: 50, pipes: 2 } },
   satchel: { yields: 1, ingredients: { beancan: 4, stash: 1, rope: 1 } },
   explosive_ammo: { yields: 2, ingredients: { gunpowder: 20, sulfur: 10, metal: 10 } },
   beancan: { yields: 1, ingredients: { gunpowder: 60, metal: 20 } },
-  bandage: { yields: 1, ingredients: { cloth: 4 } },
-  medical_syringe: { yields: 1, ingredients: { cloth: 15, metal: 10, lowgrade: 10 } },
-  medical_honey_bandage: { yields: 1, ingredients: { cloth: 4, honey: 2 } },
   f1_grenade: { yields: 1, ingredients: { gunpowder: 30, metal: 25 } },
   landmine: { yields: 1, ingredients: { gunpowder: 30, metal: 50 } },
   molotov: { yields: 1, ingredients: { lowgrade: 50, cloth: 10 } },
-  hv_rocket: { yields: 1, ingredients: { gunpowder: 100, pipes: 1 } }
+  hv_rocket: { yields: 3, ingredients: { gunpowder: 10, metal: 10 } }
 };
 
 const labels: Record<string, { ru: string; en: string }> = {
@@ -35,20 +32,16 @@ const labels: Record<string, { ru: string; en: string }> = {
   beancan: { ru: 'Бобовые гранаты', en: 'Bean can grenades' },
   stash: { ru: 'Маленький тайник', en: 'Small stash' },
   rope: { ru: 'Верёвка', en: 'Rope' },
-  lowgrade: { ru: 'Топливо низкого качества', en: 'Low grade fuel' },
-  honey: { ru: 'Банка мёда', en: 'Jar of honey' }
+  lowgrade: { ru: 'Топливо низкого качества', en: 'Low grade fuel' }
 };
 
-const craftableIds = ['c4', 'rocket', 'satchel', 'explosive_ammo', 'beancan', 'f1_grenade', 'landmine', 'molotov', 'hv_rocket', 'bandage', 'medical_syringe'];
+const craftableIds = ['c4', 'rocket', 'satchel', 'explosive_ammo', 'beancan', 'f1_grenade', 'landmine', 'molotov', 'hv_rocket'];
 
 const extraCraftItems = [
   { id: 'f1_grenade', name: 'F1 Grenade' },
   { id: 'landmine', name: 'Homemade Landmine' },
   { id: 'molotov', name: 'Molotov Cocktail' },
-  { id: 'hv_rocket', name: 'High Velocity Rocket' },
-  { id: 'bandage', name: 'Bandage' },
-  { id: 'medical_syringe', name: 'Medical Syringe' },
-  { id: 'medical_honey_bandage', name: 'Medical Honey Bandage' }
+  { id: 'hv_rocket', name: 'High Velocity Rocket' }
 ];
 
 export default function CraftCalculatorTab({ lang, onBackToRaid }: Props) {
@@ -74,6 +67,7 @@ export default function CraftCalculatorTab({ lang, onBackToRaid }: Props) {
     const beancans = result.beancan || 0;
     if (beancans) {
       add('gunpowder', beancans * 60);
+      add('sulfur', beancans * 10);
       add('metal', beancans * 20);
       delete result.beancan;
     }
@@ -141,7 +135,7 @@ export default function CraftCalculatorTab({ lang, onBackToRaid }: Props) {
         {selectedCount === 0 ? <p className="text-xs text-gray-500 py-4 text-center">{isRu ? 'Добавь предметы выше, чтобы рассчитать ингредиенты.' : 'Add items above to calculate ingredients.'}</p> :
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
             {Object.entries(totals).filter(([,v]) => v > 0).map(([key, value]) => <div key={key} className="bg-[#11171e] border border-[#29313b] p-3">
-              <div className="mb-1 flex items-center gap-2"><ItemImageOrFallback id={({ sulfur: 'sulfur', charcoal: 'charcoal', metal: 'metal.fragments', gunpowder: 'gunpowder', cloth: 'cloth', lowgrade: 'lowgradefuel', techTrash: 'techparts', pipes: 'metalpipe', rope: 'rope', stash: 'stash.small', honey: 'honey' } as Record<string, string>)[key] || key} lang={lang} size={24}/><span className="text-[10px] text-gray-500">{labels[key]?.[lang] || key}</span></div>
+              <div className="text-[10px] text-gray-500">{labels[key]?.[lang] || key}</div>
               <div className="text-lg font-black text-white tabular-nums">{Math.ceil(value).toLocaleString(lang === 'ru' ? 'ru-RU' : 'en-US')}</div>
             </div>)}
           </div>}

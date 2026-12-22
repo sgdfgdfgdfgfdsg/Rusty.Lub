@@ -16,14 +16,14 @@ const ID_ALIASES: Record<string, string> = {
   beancan: 'grenade.beancan',
   propane: 'catapult.ammo.explosive',
   mlrs: 'ammo.rocket.mlrs',
-  wood_wall: 'wall.wood',
-  wood_floor: 'floor.wood',
-  stone_wall: 'wall.stone',
-  stone_floor: 'floor.stone',
-  sheet_wall: 'wall.metal',
-  sheet_floor: 'floor.metal',
-  armored_wall: 'wall.hard',
-  armored_floor: 'floor.hard',
+  wood_wall: 'wood',
+  wood_floor: 'wood',
+  stone_wall: 'stones',
+  stone_floor: 'stones',
+  sheet_wall: 'metal.fragments',
+  sheet_floor: 'metal.fragments',
+  armored_wall: 'metal.refined',
+  armored_floor: 'metal.refined',
   high_wood_wall: 'wall.external.high',
   high_stone_wall: 'wall.external.high.stone',
   wood_gate: 'gates.external.high.wood',
@@ -90,7 +90,7 @@ const ID_ALIASES: Record<string, string> = {
   ammo_rifle_explosive: 'ammo.rifle.explosive',
   grenade_beancan: 'grenade.beancan',
   wall_external_high_stone: 'wall.external.high.stone',
-  wall_external_high_wood: 'wall.external.high',
+  wall_external_high_wood: 'high_wood_wall',
   door_hinged_wood: 'door.hinged.wood',
   door_hinged_metal: 'door.hinged.metal',
   wall_frame_garagedoor: 'wall.frame.garagedoor',
@@ -131,60 +131,7 @@ const ID_ALIASES: Record<string, string> = {
   'keycard.green': 'keycard_green',
   box_wooden_large: 'box.wooden.large',
   'box.wooden.large': 'box.wooden.large',
-  recycler: 'scrap',
-  metal_fragments: 'metal.fragments',
-  high_quality_metal: 'metal.refined',
-  metal_spring: 'metalspring',
-  high_quality_metal_ore: 'hq.metal.ore',
-  sulfur_ore: 'sulfur.ore',
-  metal_ore: 'metal.ore',
-  cloth: 'cloth',
-  leather: 'leather',
-  wood: 'wood',
-  rope: 'rope',
-  scrap: 'scrap',
-  gears: 'gears',
-  metal_pipe: 'metalpipe',
-  sewing_kit: 'sewingkit',
-  sheet_metal: 'sheetmetal',
-  road_signs: 'roadsigns',
-  tech_trash: 'techparts',
-  metal_blade: 'blade',
-  tarp: 'tarp',
-  propane_tank: 'propanetank',
-  fuse: 'electric.fuse',
-  smg_body: 'smgbody',
-  semi_body: 'semibody',
-  rifle_body: 'riflebody',
-  thompson: 'smg.thompson',
-  revolver: 'pistol.revolver',
-  metal_facemask: 'metal.facemask',
-  metal_chestplate: 'metal.plate.torso',
-  roadsign_jacket: 'roadsign.jacket',
-  roadsign_kilt: 'roadsign.kilt',
-  hazmat_suit: 'hazmatsuit',
-  coffee_helmet: 'coffeecan.helmet',
-  large_battery: 'battery.large',
-};
-
-const RUSTHELP_IMAGE_SLUGS: Record<string, string> = {
-  'wall.wood': 'wood-wall',
-  'wall.stone': 'stone-wall',
-  'wall.metal': 'metal-wall',
-  'wall.hard': 'armored-wall',
-  'floor.wood': 'wood-floor',
-  'floor.stone': 'stone-floor',
-  'floor.metal': 'metal-floor',
-  'floor.hard': 'armored-floor',
-  'wall.external.high': 'wall-external-high',
-  'wall.external.high.stone': 'wall-external-high-stone',
-  'floor.ladder.hatch': 'ladder-hatch',
-  'floor.ladder.hatch.toptier': 'armored-ladder-hatch',
-  'ammo.rocket.hv': 'ammo-rocket-hv',
-  'ammo.rocket.basic': 'ammo-rocket-basic',
-  'explosive.timed': 'explosive-timed',
-  'medical.honey.bandage': 'medical-honey-bandage',
-  'syringe.medical': 'syringe-medical'
+  recycler: 'scrap'
 };
 
 const CACHE_KEY = 'rust_icon_cache_v1';
@@ -249,24 +196,11 @@ export const cacheImageAsBase64 = (id: string, url: string) => {
 // Returns an array of candidate URLs to try sequentially in case of image load failure
 export const getRustLabsIconUrls = (id: string): string[] => {
   const targetId = ID_ALIASES[id] || id;
-  const itemShortnameAliases: Record<string, string> = {
-    medical_syringe: 'syringe.medical',
-    medical_honey_bandage: 'medical.honey.bandage',
-    honey: 'honey',
-    techTrash: 'techparts',
-    pipes: 'metalpipe',
-    stash: 'stash.small',
-    lowgrade: 'lowgradefuel'
-  };
-  const iconShortname = itemShortnameAliases[id] || targetId;
   const urls: string[] = [];
 
-  // RustHelp item artwork uses the game's item shortname.
-  const rustHelpImageSlug = RUSTHELP_IMAGE_SLUGS[iconShortname] || iconShortname.replace(/\./g, '-');
-  urls.push(`https://cdn.rusthelp.com/images/256/${rustHelpImageSlug}.webp`);
+  // Official Facepunch inventory PNGs are preferred over third-party mirrors or cached images.
+  urls.push(`https://files.facepunch.com/rust/item/${targetId}_512.png`);
 
-  // Official Facepunch inventory PNGs remain as a fallback.
-  urls.push(`https://files.facepunch.com/rust/item/${iconShortname}_512.png`);
 
   // Check if saved in localStorage
   const cache = getIconCache();
@@ -275,29 +209,30 @@ export const getRustLabsIconUrls = (id: string): string[] => {
     urls.push(cachedUrl);
   }
 
-  // Direct mapping from the existing icon dictionary.
+  // 1. Direct verified mapping from comprehensive dictionary
   const mappedFandom = (fandomIcons as Record<string, string>)[id] || (fandomIcons as Record<string, string>)[targetId];
   if (mappedFandom) {
     urls.push(mappedFandom);
   }
 
-  // RustLabs mirror.
-  urls.push(`https://wiki.rustclash.com/img/items180/${iconShortname}.png`);
+  // 2. Official RustLabs high-resolution 180x180 item icon mirror
+  urls.push(`https://wiki.rustclash.com/img/items180/${targetId}.png`);
 
-  // Check local images bundled in Vite.
-  const localWebp = `../assets/images/${iconShortname}.webp`;
+  // 3. Check local images bundled in Vite
+  const localWebp = `../assets/images/${targetId}.webp`;
   if (localImages[localWebp]) {
     urls.push(localImages[localWebp].default);
   }
-  const localPng = `../assets/images/${iconShortname}.png`;
+  const localPng = `../assets/images/${targetId}.png`;
   if (localImages[localPng]) {
     urls.push(localImages[localPng].default);
   }
 
-  // Secondary CDN fallbacks.
-  urls.push(`https://cdn.rustlabs.com/img/items180/${iconShortname}.png`);
-  urls.push(`https://www.rust-items.com/images/${iconShortname}.png`);
+  // 4. Secondary CDN fallbacks
+  urls.push(`https://cdn.rustlabs.com/img/items180/${targetId}.png`);
+  urls.push(`https://www.rust-items.com/images/${targetId}.png`);
 
+  // Remove duplicates while preserving order
   return Array.from(new Set(urls));
 };
 
