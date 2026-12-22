@@ -1,7 +1,6 @@
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ItemImageOrFallback } from './IconUtils';
-import fandomIcons from './fandom_icons.json';
 import { 
   Search, 
   Trash2, 
@@ -967,15 +966,7 @@ export default function RecyclerTab({ lang }: RecyclerTabProps) {
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             <div className="w-11 h-11 shrink-0 bg-black/60 border border-zinc-800 flex items-center justify-center p-1 overflow-hidden relative">
-                              <img 
-                                src={(fandomIcons as Record<string, string>)[item.id] || `https://rustlabs.com/img/items180/${item.id}.png`} 
-                                alt={item.id} 
-                                className="object-contain w-full h-full absolute inset-0 z-10"
-                                onError={(e) => {
-                                  e.currentTarget.style.display = 'none';
-                                }}
-                              />
-                              {SvgIcon && <SvgIcon size={34} />}
+                              <ItemImageOrFallback id={item.id} lang={lang} size={38} fallback={SvgIcon} icon={item.icon} />
                             </div>
                             <div className="min-w-0">
                               <span className="text-[11px] font-mono font-bold text-white block truncate uppercase">
