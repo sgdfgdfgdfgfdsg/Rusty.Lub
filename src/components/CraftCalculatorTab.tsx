@@ -20,7 +20,7 @@ const recipes: Record<string, { yields: number; ingredients: ResourceMap }> = {
   f1_grenade: { yields: 1, ingredients: { gunpowder: 30, metal: 25 } },
   landmine: { yields: 1, ingredients: { gunpowder: 30, metal: 50 } },
   molotov: { yields: 1, ingredients: { lowgrade: 50, cloth: 10 } },
-  hv_rocket: { yields: 3, ingredients: { gunpowder: 10, metal: 10 } }
+  hv_rocket: { yields: 1, ingredients: { gunpowder: 100, pipes: 1 } }
 };
 
 const labels: Record<string, { ru: string; en: string }> = {
