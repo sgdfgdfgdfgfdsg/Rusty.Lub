@@ -49,7 +49,7 @@ const TEA_RECIPES: TeaRecipe[] = [
     scrapCost: 0,
     pureYield: 'Pure: +40% ore yield.',
     advancedYield: 'Advanced: +30% ore yield.',
-    basicYield: 'Basic: +20% ore yield.'
+    basicYield: 'Basic: +20% ore yield.',
     duration: { basic: '30 мин', advanced: '30 мин', pure: '30 мин' },
     iconBg: 'from-red-500/20 to-orange-500/20 text-red-400'
   },
@@ -63,7 +63,7 @@ const TEA_RECIPES: TeaRecipe[] = [
     scrapCost: 0,
     pureYield: 'Pure: +200% wood yield.',
     advancedYield: 'Advanced: +100% wood yield.',
-    basicYield: 'Basic: +50% wood yield.'
+    basicYield: 'Basic: +50% wood yield.',
     duration: { basic: '30 мин', advanced: '30 мин', pure: '30 мин' },
     iconBg: 'from-emerald-500/20 to-green-500/20 text-emerald-400'
   },
@@ -77,7 +77,7 @@ const TEA_RECIPES: TeaRecipe[] = [
     scrapCost: 0,
     pureYield: 'Pure: +15% maximum HP.',
     advancedYield: 'Advanced: +12.5% maximum HP.',
-    basicYield: 'Basic: +5% maximum HP.'
+    basicYield: 'Basic: +5% maximum HP.',
     duration: { basic: '20 мин', advanced: '20 мин', pure: '20 мин' },
     iconBg: 'from-blue-500/20 to-cyan-500/20 text-blue-400'
   },
@@ -105,7 +105,7 @@ const TEA_RECIPES: TeaRecipe[] = [
     scrapCost: 0,
     pureYield: 'Pure: +45% radiation resistance.',
     advancedYield: 'Advanced: +25% radiation resistance.',
-    basicYield: 'Basic: +15% radiation resistance.'
+    basicYield: 'Basic: +15% radiation resistance.',
     duration: { basic: '30 мин', advanced: '30 мин', pure: '30 мин' },
     iconBg: 'from-zinc-500/20 to-slate-500/20 text-zinc-300'
   },
@@ -147,7 +147,7 @@ const TEA_RECIPES: TeaRecipe[] = [
     scrapCost: 0,
     pureYield: 'Pure: +65% harvesting yield.',
     advancedYield: 'Advanced: +50% harvesting yield.',
-    basicYield: 'Basic: +35% harvesting yield.'
+    basicYield: 'Basic: +35% harvesting yield.',
     duration: { basic: '20 мин', advanced: '20 мин', pure: '20 мин' },
     iconBg: 'from-lime-500/20 to-green-500/20 text-lime-400'
   },
