@@ -837,7 +837,7 @@ export default function RecyclerTab({ lang }: RecyclerTabProps) {
             <p className="text-xs text-zinc-400 mt-1 max-w-2xl font-sans font-medium">
               {lang === 'ru' 
                 ? 'Рассчитывайте выход ресурсов и сравнивайте четыре типа утилизаторов: красный, запитанный зелёный, обычный зелёный и жёлтый.' 
-                : 'Instantly calculate scrap, high-quality metal, and raw resource yields from components or gear. Compare Monument (100%) versus Safe Zone (80% with tax) rates.'}
+                : 'Calculate resource yields from components and gear across all four Rust recycler types: red, powered green, green and yellow.'}
             </p>
           </div>
 
