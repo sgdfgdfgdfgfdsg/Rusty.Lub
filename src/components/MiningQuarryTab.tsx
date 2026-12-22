@@ -266,13 +266,13 @@ export default function MiningQuarryTab({ lang }: MiningQuarryTabProps) {
               <div>
                 <h4 className="text-base font-bold text-white font-sans">{selectedExcavatorRes.name[lang]}</h4>
                 <p className="text-xs text-gray-400 font-mono">
-                  {lang === 'ru' ? 'Итоговая непереработанная сырая руда' : 'Total raw unrefined ore'}
+                  {lang === 'ru' ? 'Итоговый объём выбранного ресурса' : 'Total selected resource output'}
                 </p>
               </div>
             </div>
 
             <div className="text-left sm:text-right font-mono">
-              <span className="text-[10px] text-gray-500 uppercase block">{lang === 'ru' ? 'Добыто Руды' : 'Total Ore'}</span>
+              <span className="text-[10px] text-gray-500 uppercase block">{lang === 'ru' ? 'Добыто ресурса' : 'Total Resource'}</span>
               <span className="text-2xl font-black text-amber-400">{totalRawYield.toLocaleString()} {selectedExcavatorRes.unit[lang]}</span>
             </div>
           </div>
