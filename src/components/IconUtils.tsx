@@ -198,7 +198,10 @@ export const getRustLabsIconUrls = (id: string): string[] => {
   const targetId = ID_ALIASES[id] || id;
   const urls: string[] = [];
 
-  // Official Facepunch inventory PNGs are preferred over third-party mirrors or cached images.
+  // RustHelp's item database provides the same in-game item artwork used by its item catalogue.
+  urls.push(`https://cdn.rusthelp.com/images/public/${targetId}.png`);
+
+  // Official Facepunch inventory PNGs remain as a fallback.
   urls.push(`https://files.facepunch.com/rust/item/${targetId}_512.png`);
 
 
