@@ -45,22 +45,17 @@ const EXCAVATOR_YIELDS: ExcavatorResource[] = [
     }
   },
   {
-    id: 'metal_ore',
-    name: { ru: 'Металлическая Руда (Metal Ore)', en: 'Metal Ore' },
-    iconId: 'metal.ore',
-    yieldPerDiesel: 10000, // Vanilla rate: 10,000 Metal Ore per 1 Diesel Fuel
-    unit: { ru: 'руды', en: 'ore' },
-    smeltYield: {
-      refinedIconId: 'metal.fragments',
-      ratio: 1,
-      refinedName: { ru: 'Фрагменты Металла (Metal Frags)', en: 'Metal Fragments' }
-    }
+    id: 'metal_fragments',
+    name: { ru: 'Металлические фрагменты (Metal Fragments)', en: 'Metal Fragments' },
+    iconId: 'metal.fragments',
+    yieldPerDiesel: 5000, // RustHelp / Facepunch vanilla output per diesel
+    unit: { ru: 'фрагментов', en: 'fragments' }
   },
   {
     id: 'stones',
     name: { ru: 'Камень (Stones)', en: 'Stones' },
     iconId: 'stone',
-    yieldPerDiesel: 20000, // Vanilla rate: 20,000 Stones per 1 Diesel Fuel
+    yieldPerDiesel: 10000, // RustHelp / Facepunch vanilla output per diesel
     unit: { ru: 'камня', en: 'stone' }
   }
 ];
@@ -89,7 +84,7 @@ export default function MiningQuarryTab({ lang }: MiningQuarryTabProps) {
   const totalRefinedYield = selectedExcavatorRes.smeltYield ? totalRawYield * selectedExcavatorRes.smeltYield.ratio : totalRawYield;
 
   // Smelting calculations (Large Furnace: ~100 wood per 1000 sulfur / metal ore)
-  const woodForSmelting = selectedResourceType === 'stones' ? 0 : Math.ceil(totalRawYield * 0.1);
+  const woodForSmelting = selectedExcavatorRes.smeltYield ? Math.ceil(totalRawYield * 0.1) : 0;
   const coalGenerated = Math.ceil(woodForSmelting * 0.75);
 
   return (
