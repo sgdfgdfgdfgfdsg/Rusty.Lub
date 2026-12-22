@@ -146,22 +146,15 @@ const ID_ALIASES: Record<string, string> = {
   smg_body: 'smgbody',
   semi_body: 'semibody',
   rifle_body: 'riflebody',
-  assault_rifle: 'rifle.ak',
-  sar: 'rifle.semiauto',
   thompson: 'smg.thompson',
-  custom_smg: 'smg.2',
   revolver: 'pistol.revolver',
-  double_barrel: 'shotgun.double',
-  waterpipe: 'shotgun.waterpipe',
   metal_facemask: 'metal.facemask',
   metal_chestplate: 'metal.plate.torso',
   roadsign_jacket: 'roadsign.jacket',
   roadsign_kilt: 'roadsign.kilt',
   hazmat_suit: 'hazmatsuit',
   coffee_helmet: 'coffeecan.helmet',
-  auto_turret: 'autoturret',
   large_battery: 'battery.large',
-  wind_turbine: 'generator.wind.scrap'
 };
 
 const CACHE_KEY = 'rust_icon_cache_v1';
