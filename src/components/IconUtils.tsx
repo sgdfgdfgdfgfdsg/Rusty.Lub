@@ -198,6 +198,8 @@ export const getRustLabsIconUrls = (id: string): string[] => {
   const targetId = ID_ALIASES[id] || id;
   const itemShortnameAliases: Record<string, string> = {
     medical_syringe: 'syringe.medical',
+    medical_honey_bandage: 'medical.honey.bandage',
+    honey: 'jar.honey',
     techTrash: 'techparts',
     pipes: 'metalpipe',
     stash: 'stash.small',
