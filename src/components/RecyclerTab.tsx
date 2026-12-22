@@ -793,8 +793,8 @@ export default function RecyclerTab({ lang }: RecyclerTabProps) {
         const adjustedYield = baseYield * (efficiency / 100);
         const totalMaterialYield = adjustedYield * qty;
 
-        // If it's a fractional result, in Rust it usually rounds or floats but lets use floor to be safe & realistic
-        const roundedYield = Math.floor(totalMaterialYield);
+        // Match the guaranteed recycler output values published by RustHelp.
+        const roundedYield = Math.round(totalMaterialYield);
 
         if (roundedYield > 0) {
           rawResults[materialId] = (rawResults[materialId] || 0) + roundedYield;
@@ -1220,12 +1220,12 @@ export default function RecyclerTab({ lang }: RecyclerTabProps) {
                 {efficiency === 80 && (
                   <div className="bg-amber-500/10 border border-amber-500/20 p-2.5 font-mono space-y-1">
                     <span className="text-[9.5px] font-black text-amber-500 uppercase block tracking-wider">
-                      ⚠️ {lang === 'ru' ? 'НАЛОГ МИРНОЙ ЗОНЫ' : 'SAFE ZONE TAX APPLIED'}
+                      ℹ️ {lang === 'ru' ? 'ЗЕЛЁНЫЙ УТИЛИЗАТОР С ПИТАНИЕМ' : 'POWERED GREEN RECYCLER'}
                     </span>
                     <p className="text-[8.5px] text-zinc-400 leading-normal uppercase">
                       {lang === 'ru'
-                        ? 'Утилизаторы в Городе НПС взимают 20% комиссию. Вы получаете на 20% меньше ресурсов.'
-                        : 'Recyclers inside Safe Zones have a 20% tax. Yields are rounded down.'}
+                        ? 'Запитанный зелёный утилизатор выдаёт около 80% от выхода красного утилизатора.'
+                        : 'A powered green recycler returns about 80% of the red recycler output.'}
                     </p>
                   </div>
                 )}
@@ -1245,15 +1245,7 @@ export default function RecyclerTab({ lang }: RecyclerTabProps) {
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <div className="w-10 h-10 shrink-0 bg-black/60 border border-zinc-800 flex items-center justify-center p-1 overflow-hidden relative">
-                            <img 
-                              src={(fandomIcons as Record<string, string>)[materialId] || `https://rustlabs.com/img/items180/${materialId}.png`} 
-                              alt={materialId} 
-                              className="object-contain w-full h-full absolute inset-0 z-10"
-                              onError={(e) => {
-                                e.currentTarget.style.display = 'none';
-                              }}
-                            />
-                            {ResSvg && <ResSvg size={30} />}
+                            <ItemImageOrFallback id={materialId} lang={lang} size={30} fallback={ResSvg} />
                           </div>
                           <div className="min-w-0">
                             <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest block leading-tight">
