@@ -727,7 +727,7 @@ export default function RecyclerTab({ lang }: RecyclerTabProps) {
   const [queue, setQueue] = useState<Record<string, number>>({});
   const [activeCategory, setActiveCategory] = useState<'all' | 'components' | 'weapons' | 'armor' | 'utilities'>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [efficiency, setEfficiency] = useState<100 | 80 | 60 | 50>(100); // 100% Red Recycler, 80% Safe Zone, 60% Powered Grid, 50% Unpowered Field
+  const [efficiency, setEfficiency] = useState<100 | 80 | 66.6 | 53.3>(100); // Red 100%, powered green 80%, green 66.6%, yellow 53.3%
 
   // Filter items based on search and category
   const filteredItems = useMemo(() => {
@@ -789,7 +789,7 @@ export default function RecyclerTab({ lang }: RecyclerTabProps) {
       Object.entries(itemConfig.yields).forEach(([materialId, baseYield]) => {
         if (!baseYield) return;
         
-        // Calculate with efficiency tax (100% Red Recycler, 80% Safe Zone, 60% Powered, 50% Unpowered)
+        // Calculate output by current RustHelp recycler type multipliers (100%, 80%, 66.6%, 53.3%).
         const adjustedYield = baseYield * (efficiency / 100);
         const totalMaterialYield = adjustedYield * qty;
 
@@ -836,12 +836,12 @@ export default function RecyclerTab({ lang }: RecyclerTabProps) {
             </h1>
             <p className="text-xs text-zinc-400 mt-1 max-w-2xl font-sans font-medium">
               {lang === 'ru' 
-                ? 'Рассчитывайте выработку ресурсов из компонентов и оружия в режиме реального времени. Сравнивайте выход на монументах (100%) и в безопасных зонах (80% с налогом).' 
+                ? 'Рассчитывайте выход ресурсов и сравнивайте четыре типа утилизаторов: красный, запитанный зелёный, обычный зелёный и жёлтый.' 
                 : 'Instantly calculate scrap, high-quality metal, and raw resource yields from components or gear. Compare Monument (100%) versus Safe Zone (80% with tax) rates.'}
             </p>
           </div>
 
-          {/* Efficiency Toggle (100% Red Recycler, 80% Safe Zone, 60% Powered, 50% Unpowered) */}
+          {/* Efficiency Toggle: current Rust recycler types */}
           <div className="bg-black/40 border border-zinc-800/80 p-2.5 flex flex-col sm:flex-row items-start sm:items-center gap-2.5 shrink-0">
             <span className="text-[10px] font-mono font-bold text-zinc-400 uppercase tracking-wider">
               {lang === 'ru' ? 'ЛОКАЦИЯ УТИЛИЗАТОРА:' : 'RECYCLER LOCATION:'}
@@ -867,29 +867,29 @@ export default function RecyclerTab({ lang }: RecyclerTabProps) {
                 }`}
               >
                 <Settings size={11} />
-                <span>{lang === 'ru' ? 'Мирный Город (80%)' : 'Safe Zone (80%)'}</span>
+                <span>{lang === 'ru' ? 'Зелёный с питанием (80%)' : 'Powered Green (80%)'}</span>
               </button>
               <button
-                onClick={() => setEfficiency(60)}
+                onClick={() => setEfficiency(66.6)}
                 className={`px-2.5 py-1.5 font-bold uppercase transition-all cursor-pointer flex items-center gap-1 ${
-                  efficiency === 60
+                  efficiency === 66.6
                     ? 'bg-[#cd412b] text-white'
                     : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
                 }`}
               >
                 <Zap size={11} className="text-yellow-400" />
-                <span>{lang === 'ru' ? 'Запитанный (60%)' : 'Powered Grid (60%)'}</span>
+                <span>{lang === 'ru' ? 'Зелёный (66,6%)' : 'Green (66.6%)'}</span>
               </button>
               <button
-                onClick={() => setEfficiency(50)}
+                onClick={() => setEfficiency(53.3)}
                 className={`px-2.5 py-1.5 font-bold uppercase transition-all cursor-pointer flex items-center gap-1 ${
-                  efficiency === 50
+                  efficiency === 53.3
                     ? 'bg-[#cd412b] text-white'
                     : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
                 }`}
               >
                 <Gauge size={11} />
-                <span>{lang === 'ru' ? 'Полевой (50%)' : 'Field (50%)'}</span>
+                <span>{lang === 'ru' ? 'Жёлтый (53,3%)' : 'Yellow (53.3%)'}</span>
               </button>
             </div>
           </div>
