@@ -108,8 +108,8 @@ export default function MiningQuarryTab({ lang }: MiningQuarryTabProps) {
             </div>
             <p className="text-xs text-gray-400 font-sans leading-relaxed max-w-3xl">
               {lang === 'ru'
-                ? 'Официальный калькулятор добычи ресурсов с помощью Дизельного Топлива (Diesel Fuel) на Гигантском Экскаваторе (1 Дизель = 100 МВК / 2000 Серы / 10000 Металла / 20000 Камня). Поддержка рейтов серверов (1x, 2x, 3x, 5x).'
-                : 'Official yield & time calculator for Giant Excavator & Mining Quarries using Diesel Fuel (1 Diesel = 100 HQM / 2000 Sulfur / 10000 Metal / 20000 Stone). Supports server rates (1x-5x).'}
+                ? 'Официальный калькулятор добычи ресурсов с помощью Дизельного Топлива (Diesel Fuel) на Гигантском Экскаваторе (1 Дизель = 100 МВК руды / 2000 серной руды / 5000 фрагментов металла / 10000 камня). Поддержка рейтов серверов (1x, 2x, 3x, 5x).'
+                : 'Official yield & time calculator for Giant Excavator & Mining Quarries using Diesel Fuel (1 Diesel = 100 HQM ore / 2000 sulfur ore / 5000 metal fragments / 10000 stone). Supports server rates (1x-5x).'}
             </p>
           </div>
 
@@ -330,7 +330,7 @@ export default function MiningQuarryTab({ lang }: MiningQuarryTabProps) {
                 <th className="p-3 border-r border-[#2a2f3b]">{lang === 'ru' ? 'Расход Дизеля' : 'Diesel Rate'}</th>
                 <th className="p-3 border-r border-[#2a2f3b]">МВК (HQM) / {dieselCount} Diesel</th>
                 <th className="p-3 border-r border-[#2a2f3b]">Сера / {dieselCount} Diesel</th>
-                <th className="p-3 border-r border-[#2a2f3b]">Металл / {dieselCount} Diesel</th>
+                <th className="p-3 border-r border-[#2a2f3b]">Фрагменты металла / {dieselCount} Diesel</th>
                 <th className="p-3">{lang === 'ru' ? 'Безопасность / Pk' : 'Safety / Pk'}</th>
               </tr>
             </thead>
